@@ -19,13 +19,13 @@
     },
     "affixLevel": {
       "type": "integer",
-      "default": 1,
+      "default": 3,
       "min": 1,
       "max": 25,
       "step": 1,
       "unit": "level",
       "label": "Gear affix level",
-      "description": "The level of the affixes the rares are rolled with: a character of level 1 gets level 1 affixes, the weakest tiers of each modifier, the way a level 1 gem gives level 1 values."
+      "description": "The level of the affixes the rares are rolled with, and the cap the legality check enforces. A new character starts at level 3, so this matches them: level 3 affixes, the weakest tiers of each modifier, the way a level 3 gem gives level 3 values."
     }
   }
 }

@@ -14,7 +14,7 @@ restart the Gateway — a league's module list is read once at startup.
 | `Modules/Core/Player/StartKit/settings.json` | what a league's players can tune |
 | `Modules/Core/Player/StartKit/StartKit.csproj` | to rebuild it |
 
-Author S1CKGAMIN. Version 1.1.0.
+Author S1CKGAMIN. Version 1.1.1.
 
 ---
 

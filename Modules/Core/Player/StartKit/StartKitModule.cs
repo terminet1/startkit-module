@@ -72,7 +72,7 @@ public sealed class StartKitModule : IModule
     const string GivenKey = "startkit.given";
 
     Choices _choices = new(true, 1_000_000, 1);
-    int _affixLevel = 1;
+    int _affixLevel = StartKitModule.StartingLevel;
 
     /// <inheritdoc/>
     public void Load(IModuleContext module)
