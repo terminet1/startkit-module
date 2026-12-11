@@ -80,12 +80,22 @@ public sealed class StartKitModule : IModule
         string id = module.Manifest.Id;
         _choices = Choices.Clamp(module.Settings<Choices>());
         _affixLevel = _choices.AffixLevel;
+        // A new character starts at level 3: the starter gear is rolled for what a level 3 character can wear,
+        // which is what the kit's affix level matches.
+        module.Lifetime.Own(GameEvents.CharacterCreated.Add(id, context =>
+        {
+            context.StartingLevel = Math.Clamp(context.StartingLevel ?? StartingLevel, 1, 100);
+            return Task.CompletedTask;
+        }));
         module.Lifetime.Own(GameEvents.PlayerEntered.Add(id, player => KitAsync(player, again: false)));
         module.Lifetime.Own(GameEvents.Command(id, "startkit",
             "/startkit [again] - give this character the starting gear and gold again (without: only once, on its first login)",
             (player, args) => KitAsync(player, again: args.Length > 0 && args[0].Equals("again", StringComparison.OrdinalIgnoreCase))));
-        module.Log("The starting kit is on: every new character starts fully equipped, with gold.");
+        module.Log($"The starting kit is on: every new character starts at level {StartingLevel}, fully equipped, with gold.");
     }
+
+    /// <summary>The level a new character starts at.</summary>
+    public const int StartingLevel = 3;
 
     async Task KitAsync(Player player, bool again)
     {
